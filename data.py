@@ -3,8 +3,6 @@ from pathlib import Path
 
 import pandas as pd
 
-
-
 # 1. Directorio raíz del proyecto
 ROOT = (
     Path.cwd().parent
