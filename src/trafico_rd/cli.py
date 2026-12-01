@@ -19,14 +19,7 @@ def build_parser() -> argparse.ArgumentParser:
         "--file",
         type=Path,
         default=config.DEFAULT_RAW_FILE,
-        help="CSV crudo más reciente (por defecto: %(default)s).",
-    )
-
-    parser.add_argument(
-        "--previous",
-        type=Path,
-        default=config.DEFAULT_PREVIOUS_FILE,
-        help="CSV crudo de la versión anterior para auditar (por defecto: %(default)s).",
+        help="CSV crudo del snapshot actual (por defecto: %(default)s).",
     )
 
     parser.add_argument(
@@ -46,7 +39,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--skip-audit",
         action="store_true",
-        help="No compara con la versión anterior.",
+        help="No compara con el estado anterior.",
     )
 
     return parser
@@ -57,7 +50,6 @@ def main() -> None:
 
     run_pipeline(
         raw_file=args.file,
-        previous_file=args.previous,
         output_file=args.output,
         audit_file=args.audit_output,
         compare=not args.skip_audit,

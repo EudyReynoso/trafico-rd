@@ -1,5 +1,6 @@
 """Lectura y escritura de archivos del pipeline."""
 
+import shutil
 from pathlib import Path
 
 import pandas as pd
@@ -50,3 +51,14 @@ def save_csv(
     df.to_csv(path, **kwargs)
 
     return path
+
+
+def copy_file(source: str | Path, destination: str | Path) -> Path:
+    """Copia un archivo creando la carpeta de destino si hace falta."""
+    source = Path(source)
+    destination = Path(destination)
+
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(source, destination)
+
+    return destination

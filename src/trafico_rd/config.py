@@ -14,18 +14,17 @@ PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
 DATA_DIR = PROJECT_ROOT / "data"
 RAW_DIR = DATA_DIR / "raw"
+STATE_DIR = DATA_DIR / "state"
 PROCESSED_DIR = DATA_DIR / "processed"
 REPORTS_DIR = PROJECT_ROOT / "reports"
 
-# Archivo más reciente: es la fuente que se procesa.
+# Archivo más reciente: es el único que se procesa.
 DEFAULT_RAW_FILE = (
     RAW_DIR / "Infracciones-de-Transito-DIGESETT-2018-2026-1.csv"
 )
 
-# Archivo anterior: se usa solo para auditar qué cambió entre versiones.
-DEFAULT_PREVIOUS_FILE = (
-    RAW_DIR / "Infracciones-de-Transito-DIGESETT-2018-2026.csv"
-)
+# Copia del último snapshot aceptado: sirve para auditar la actualización.
+DEFAULT_BASELINE_FILE = STATE_DIR / "snapshot_anterior.csv"
 
 DEFAULT_OUTPUT_FILE = PROCESSED_DIR / "infracciones_transito_limpio.csv"
 DEFAULT_AUDIT_FILE = PROCESSED_DIR / "auditoria_actualizacion.csv"
